@@ -1,13 +1,20 @@
+from collections import defaultdict
+from functools import reduce
+
 file = open('data01.txt')
 
-counts = {}
+counts = defaultdict(lambda: 0)
 
 for line in file:
     id = int(line)
+    counts[id] += 1
 
-    if id not in counts:
-        counts[id] = 1
-    counts[id] = counts[id] + 1
+s = sorted(counts, key = counts.get)
 
-s = sorted(counts, key = lambda id: counts[id])
-print(s[0] * s[1] * s[2])
+def product(l):
+    return reduce(lambda x, y: x * y, l)
+
+answer = product(s[slice(0,3)])
+print(answer)
+
+# 302342992
